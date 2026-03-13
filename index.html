@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Для тебя ❤</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="book-container">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="container py-4">
+      <header class="text-center mb-5">
+        <h1 class="album-title">Наш альбом</h1>
+        <p class="album-subtitle">с самыми тёплыми мгновениями</p>
+      </header>
+
+      <div class="album-spread">
+        <div class="page left-page">
+          <div class="page-content poetry-page">
+            <h2 class="page-heading"><i class="bi bi-chat-quote me-2"></i>Тебе</h2>
+            <div class="poetry-sheet">
+              <transition name="flip" mode="out-in">
+                <div :key="currentPoemIndex" class="poem-stanza">
+                  <p v-for="(line, idx) in currentPoemLines" :key="idx">{{ line }}</p>
+                </div>
+              </transition>
+              <div class="page-tabs">
+                <button @click="prevPoem" :disabled="currentPoemIndex === 0" class="btn-page prev"><i class="bi bi-chevron-left"></i></button>
+                <span class="page-number">{{ currentPoemIndex + 1 }} / {{ poems.length }}</span>
+                <button @click="nextPoem" :disabled="currentPoemIndex === poems.length - 1" class="btn-page next"><i class="bi bi-chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="corner-fold"></div>
+          </div>
+        </div>
+
+        <div class="page right-page">
+          <div class="page-content gallery-page">
+            <h2 class="page-heading"><i class="bi bi-camera me-2"></i>Мгновения</h2>
+            <div class="polaroid-grid">
+              <div v-for="(photo, index) in photos" :key="index" 
+                   class="polaroid" 
+                   :style="{ transform: 'rotate(' + photo.rotation + 'deg)' }" 
+                   @click="openPhoto(photo)">
+                <div class="polaroid-img">
+                  <img :src="photo.src" :alt="photo.alt" loading="lazy">
+                </div>
+                <div class="polaroid-caption">{{ photo.caption }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="magic-box text-center mt-5">
+        <h2 class="page-heading"><i class="bi bi-gem me-2"></i>Секрет</h2>
+        <div class="crystal-ball" @click="revealFortune">
+          <transition name="pop">
+            <div v-if="!fortuneRevealed" class="ball-closed">
+              <i class="bi bi-question-circle-fill"></i>
+              <p>Нажми на шар</p>
+            </div>
+            <div v-else class="ball-open">
+              <i class="bi bi-stars"></i>
+              <p class="fortune-text">{{ currentFortune }}</p>
+              <button class="btn-reset" @click.stop="resetFortune">Ещё <i class="bi bi-arrow-repeat"></i></button>
+            </div>
+          </transition>
+        </div>
+      </div>
+
+      <footer class="text-center mt-5">
+        <p class="signature">С любовью, твой человек <i class="bi bi-heart-fill"></i></p>
+      </footer>
+    </div>
+
+    <div class="modal fade" id="photoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content polaroid-modal">
+          <div class="modal-body p-0">
+            <img :src="modalImageSrc" class="img-fluid" alt="">
+            <p class="modal-caption">{{ modalCaption }}</p>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
